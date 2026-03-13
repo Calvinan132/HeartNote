@@ -1,4 +1,4 @@
-import db from "../../config/db.js";
+import db from "../config/db.js";
 
 let addToCart = async (req, res) => {
   try {
@@ -6,13 +6,13 @@ let addToCart = async (req, res) => {
     const userId = req.user.id;
     const [existingCartItem] = await db.query(
       "SELECT * FROM cart WHERE user_id = ? AND product_id = ?",
-      [userId, productId]
+      [userId, productId],
     );
     if (existingCartItem.length > 0) {
       const newQuantity = existingCartItem[0].quantity + parseInt(quantity);
       await db.query(
         "UPDATE cart SET quantity = ? WHERE user_id = ? AND product_id = ?",
-        [newQuantity, userId, productId]
+        [newQuantity, userId, productId],
       );
       return res.json({
         success: true,
@@ -21,7 +21,7 @@ let addToCart = async (req, res) => {
     } else {
       await db.query(
         "INSERT INTO cart (user_id, product_id, quantity) VALUES (?, ?, ?)",
-        [userId, productId, quantity]
+        [userId, productId, quantity],
       );
       return res.json({
         success: true,
@@ -39,7 +39,7 @@ let getCart = async (req, res) => {
     const userId = req.user.id;
     let [cart] = await db.execute(
       "select * from cart join products on cart.product_id = products.id where user_id = ? ",
-      [userId]
+      [userId],
     );
     res.json({ success: true, cart });
   } catch (e) {

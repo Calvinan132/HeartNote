@@ -4,12 +4,12 @@ import {
   getProductById,
   getAllCategories,
   getProductsByCategory,
-} from "../controllers/shopControllers/productsController.js";
+} from "../controllers/productsController.js";
 import {
   addToCart,
   getCart,
   removeCart,
-} from "../controllers/shopControllers/cartControllers.js";
+} from "../controllers/cartControllers.js";
 //
 import authUser from "../middleWares/authUser.js";
 

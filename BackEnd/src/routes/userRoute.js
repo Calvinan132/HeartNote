@@ -21,18 +21,26 @@ let userRouter = express.Router();
 
 userRouter.post("/register", userRegister);
 userRouter.post("/login", userLogin);
-userRouter.get("/get-profile", authUser, loadUserData);
-userRouter.get("/get-all", authUser, getAllUser);
-userRouter.get("/get-memories", authUser, getMemories);
-userRouter.put("/update-memory/:id", authUser, updateMemory);
-userRouter.post("/add-memory", authUser, addMemory);
+
+//memories
+userRouter.get("/memories", authUser, getMemories);
+userRouter.put("/memory/:id", authUser, updateMemory);
+userRouter.post("/memory", authUser, addMemory);
+
+//profile
+userRouter.get("/profile", authUser, loadUserData);
 userRouter.get("/profile/:id", authUser, getProfileById);
-// API lấy tin nhắn giữa 2 user
-userRouter.get("/:userId/:partnerId", getMessage);
+userRouter.put("/profile", upload.single("image"), authUser, editProfile);
+userRouter.get("/alluser", authUser, getAllUser);
+
+//message
 userRouter.get("/formess/:id", authUser, getUserById);
+userRouter.get("/:userId/:partnerId", getMessage);
+
+//location
 userRouter.get("/location/:id", getLocation);
 
-userRouter.post("/editprofile", upload.single("image"), authUser, editProfile);
+//notification
+userRouter.get("/notification", authUser, getNotification);
 
-userRouter.get("/getnotification", authUser, getNotification);
 export default userRouter;

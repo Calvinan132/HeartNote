@@ -1,4 +1,4 @@
-import db from "../../config/db.js";
+import db from "../config/db.js";
 
 let getAllProducts = async (req, res) => {
   try {
@@ -49,7 +49,7 @@ let getProductsByCategory = async (req, res) => {
 
     const [rows] = await db.query(
       "SELECT * FROM Products WHERE category_id = ?",
-      [categoryId]
+      [categoryId],
     );
 
     // Trả về mảng sản phẩm (có thể rỗng nếu danh mục không có sản phẩm)
